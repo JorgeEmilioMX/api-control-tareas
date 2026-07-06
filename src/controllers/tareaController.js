@@ -1,4 +1,4 @@
-const Tarea = require('../models/Tarea');
+const Tarea = require('../Modules/Tarea');
 
 // 1. CREATE: Crear una nueva tarea (Admin y Supervisor pueden crear)
 exports.crearTarea = async (req, res) => {

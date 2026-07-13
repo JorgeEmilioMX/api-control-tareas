@@ -1,4 +1,5 @@
 const Tarea = require('../Modules/Tarea');
+const User = require('../Modules/User');
 
 // 1. CREATE: Crear una nueva tarea (Admin y Supervisor pueden crear)
 // exports.crearTarea = async (req, res) => {
@@ -22,6 +23,22 @@ exports.crearTarea = async (req, res) => {
     try {
         const { titulo, descripcion, creadoPor } = req.body;
 
+        if (!titulo || !creadoPor) {
+            return res.status(400).json({
+                ok: false,
+                msg: 'titulo y creadoPor son obligatorios'
+            });
+        }
+
+        const usuarioExiste = await User.exists({ _id: creadoPor });
+
+        if (!usuarioExiste) {
+            return res.status(400).json({
+                ok: false,
+                msg: 'El usuario indicado en creadoPor no existe'
+            });
+        }
+
         const nuevaTarea = new Tarea({
             titulo,
             descripcion,
@@ -31,7 +48,7 @@ exports.crearTarea = async (req, res) => {
         await nuevaTarea.save();
         res.status(201).json({ ok: true, tarea: nuevaTarea });
     } catch (error) {
-        res.status(500).json({ ok: false, msg: 'Error al crear la tarea', error: error.message });
+        res.status(400).json({ ok: false, msg: 'Error al crear la tarea', error: error.message });
     }
 };
 

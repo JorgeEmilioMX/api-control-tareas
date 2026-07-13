@@ -9,6 +9,8 @@ const UserSchema = new mongoose.Schema({
         type: String,
         required: true,         
         unique: true,
+        trim: true,
+        lowercase: true
     },
     password: {
         type: String,
@@ -16,7 +18,6 @@ const UserSchema = new mongoose.Schema({
     },
     role: {
         type: String,
-        required: true,
         enum: ['Admin', 'Supervisor', 'Operador'],
         default: 'Operador'
     }

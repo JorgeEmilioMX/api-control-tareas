@@ -1,23 +1,3 @@
-// require('dotenv').config();
-
-// const express = require('express');
-// const helmet = require('helmet');
-// const tareasRoutes = require('./src/routes/tareaRoutes.js'); // 1. Importamos las rutas
-
-// const app = express();
-
-// app.use(helmet());
-// app.use(express.json()); // 2. OBLIGATORIO: Permite que tu API entienda los datos en formato JSON que envías en el body
-
-// 3. Conectamos las rutas al endpoint /api/tareas
-// app.use('/api/tareas', tareasRoutes);
-
-// const PORT = process.env.PORT || 5100;
-
-// app.listen(PORT, () => {
-//     console.log(`Hello World!`);
-//     console.log(`Server is running on port ${PORT}`);
-// });
 
 require('dotenv').config();
 
@@ -45,8 +25,12 @@ app.use((req, res) => {
     res.status(404).json({ ok: false, msg: 'Ruta no encontrada' });
 });
 
-const PORT = process.env.PORT || 5100;
+// Solo levanta el servidor si se ejecuta localmente (no en Vercel)
+if (process.env.NODE_ENV !== 'production') {
+    const PORT = process.env.PORT || 5100;
+    app.listen(PORT, () => {
+        console.log(`Server is running on port ${PORT}`);
+    });
+}
 
-app.listen(PORT, () => {
-    console.log(`Server is running on port ${PORT}`);
-});
+module.exports = app;

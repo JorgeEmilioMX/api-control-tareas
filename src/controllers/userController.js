@@ -42,3 +42,12 @@ exports.crearUsuario = async (req, res) => {
         });
     }
 };
+
+exports.obtenerUsuarios = async (req, res) => {
+    try {
+        const usuarios = await User.find({}, '-password');
+        res.json({ ok: true, usuarios });
+    } catch (error) {
+        res.status(500).json({ ok: false, msg: 'Error al obtener usuarios' });
+    }
+};

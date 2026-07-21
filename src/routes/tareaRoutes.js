@@ -1,11 +1,9 @@
 const express = require('express');
 const router = express.Router();
 const tareaController = require('../controllers/tareaController.js');
+const auth = require('../middleware/authMiddleware');
 
-// Rutas básicas del CRUD de tareas
-router.post('/', tareaController.crearTarea);       // Crear
-router.get('/', tareaController.obtenerTareas);     // Leer todas
-// router.put('/:id', tareaController.actualizarTarea); // Actualizar por ID
-// router.delete('/:id', tareaController.eliminarTarea); // Eliminar por ID
+router.post('/', auth, tareaController.crearTarea);
+router.get('/', auth, tareaController.obtenerTareas);
 
 module.exports = router;
